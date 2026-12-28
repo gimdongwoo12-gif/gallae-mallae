@@ -47,14 +47,7 @@ body {
 .hero {
   background: var(--main);
   color: var(--on-main);
-  padding: 28px 0 72px;
-}
-
-/* 흰 글씨 대비를 위해 큰 글자(20px 굵게 이상)를 유지한다 */
-.brand {
-  margin: 0 0 40px;
-  font-size: 1.35rem;
-  font-weight: 800;
+  padding: 48px 0 72px;
 }
 
 .intro {
