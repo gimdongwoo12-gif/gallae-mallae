@@ -104,6 +104,7 @@ body {
 }
 
 .region:focus-visible,
+.locate:focus-visible,
 .source:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
@@ -159,4 +160,64 @@ body {
 .source {
   color: var(--main-deep);
   font-size: 0.85rem;
+}
+
+.locate {
+  margin-right: 12px;
+  padding: 4px 12px;
+  border: 1.5px solid var(--main);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--main-deep);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.locate:hover { background: var(--tint); }
+
+/* 지도: 바탕 그림과 표시, 말풍선을 앱 색에 맞춘다 */
+.map {
+  height: clamp(300px, 52vh, 440px);
+  margin-bottom: 16px;
+  border: 2px solid var(--main);
+  border-radius: 14px;
+  background: var(--tint);
+  font: inherit;
+  isolation: isolate;
+}
+
+.map[hidden] { display: none; }
+
+.map .leaflet-tile-pane {
+  filter: grayscale(1) sepia(0.35) hue-rotate(60deg) saturate(0.9);
+}
+
+.map .pin {
+  stroke: var(--white);
+  fill: var(--main-deep);
+  fill-opacity: 1;
+}
+
+.map a { color: var(--main-deep); }
+
+.map .leaflet-popup-content-wrapper,
+.map .leaflet-popup-tip,
+.map .leaflet-tooltip {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.map .leaflet-popup-content-wrapper { border-radius: 14px; }
+
+.popup strong { display: block; font-size: 1.05rem; }
+.popup p { margin: 2px 0 0; color: var(--muted); }
+
+.popup-kind {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--main-deep);
 }
