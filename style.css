@@ -1,0 +1,162 @@
+/* TDTD 꾸불체 (WISEFONT). 인터넷에 올리기 전에 사용 조건을 확인해야 한다 */
+@font-face {
+  font-family: "KkubulChe";
+  src: url("fonts/TDTDKkubulChe-Light.otf") format("opentype");
+  font-weight: 100 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "KkubulChe";
+  src: url("fonts/TDTDKkubulChe-Medium.otf") format("opentype");
+  font-weight: 500 900;
+  font-display: swap;
+}
+
+:root {
+  /* 벤자민 무어 Webster Green HC-130 의 화면용 근삿값 */
+  --main: #64806c;
+  --main-deep: #3d5243;
+  --on-main: #ffffff;
+  --tint: #e7ede8;
+  --paper: #f6f7f4;
+  --white: #ffffff;
+  --ink: #1f2a22;
+  --muted: #56615a;
+}
+
+* { box-sizing: border-box; }
+
+/* 꾸불체는 같은 크기에서 작게 보여 전체 글자를 키운다 */
+html { font-size: 118%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "KkubulChe", "Pretendard","Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.wrap {
+  width: min(960px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.hero {
+  background: var(--main);
+  color: var(--on-main);
+  padding: 28px 0 72px;
+}
+
+/* 흰 글씨 대비를 위해 큰 글자(20px 굵게 이상)를 유지한다 */
+.brand {
+  margin: 0 0 40px;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.intro {
+  margin: 0;
+  max-width: 11em;
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.regions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: -36px;
+}
+
+.region {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 2px solid var(--main);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--main-deep);
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.region small {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.region:hover { background: var(--tint); }
+
+.region[aria-pressed="true"] {
+  background: var(--main-deep);
+  border-color: var(--main-deep);
+  color: var(--white);
+}
+
+.region:focus-visible,
+.source:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.status {
+  margin: 36px 0 16px;
+  font-size: 1.1rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 64px;
+  list-style: none;
+}
+
+/* 승차권: 왼쪽 표딱지(종류)와 오른쪽 내용을 절취선으로 나눈다 */
+.ticket {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  border-radius: 14px;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.kind {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border-right: 2px dashed var(--main);
+  background: var(--tint);
+  color: var(--main-deep);
+  font-weight: 700;
+  text-align: center;
+}
+
+.info { padding: 16px 18px; }
+
+.info h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.info p {
+  margin: 4px 0 10px;
+  color: var(--muted);
+}
+
+.source {
+  color: var(--main-deep);
+  font-size: 0.85rem;
+}
