@@ -1,5 +1,5 @@
 {
-  "regions": ["서울", "부산", "강릉", "제주"],
+  "regions": ["서울", "부산", "강릉", "수원", "제주"],
   "places": [
     { "region": "서울", "name": "경복궁", "desc": "조선 왕조의 으뜸 궁궐", "kind": "궁궐", "source": "https://ko.wikipedia.org/wiki/%EA%B2%BD%EB%B3%B5%EA%B6%81" },
     { "region": "서울", "name": "창덕궁", "desc": "경복궁 동쪽에 자리한 조선 궁궐", "kind": "궁궐", "source": "https://ko.wikipedia.org/wiki/%EC%B0%BD%EB%8D%95%EA%B6%81" },
@@ -26,6 +26,13 @@
     { "region": "강릉", "name": "정동진", "desc": "해돋이로 이름난 동해 바닷가", "kind": "바다", "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%8F%99%EC%A7%84" },
     { "region": "강릉", "name": "안목해변", "desc": "커피거리와 함께 즐기는 해변", "kind": "바다", "source": "https://ko.wikipedia.org/wiki/%EC%95%88%EB%AA%A9%ED%95%B4%EB%B3%80" },
     { "region": "강릉", "name": "선교장", "desc": "99칸 규모의 옛 사대부 가옥", "kind": "고택", "source": "https://ko.wikipedia.org/wiki/%EC%84%A0%EA%B5%90%EC%9E%A5" },
-    { "region": "강릉", "name": "소금강", "desc": "작은 금강산이라 불리는 계곡", "kind": "계곡", "source": "https://ko.wikipedia.org/wiki/%EC%86%8C%EA%B8%88%EA%B0%95" }
+    { "region": "강릉", "name": "소금강", "desc": "작은 금강산이라 불리는 계곡", "kind": "계곡", "source": "https://ko.wikipedia.org/wiki/%EC%86%8C%EA%B8%88%EA%B0%95" },
+
+    { "region": "수원", "name": "수원화성", "desc": "유네스코 세계문화유산 성곽", "kind": "성곽", "source": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%9B%90_%ED%99%94%EC%84%B1" },
+    { "region": "수원", "name": "화성행궁", "desc": "정조가 행차 때 머물던 행궁", "kind": "행궁", "source": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%9B%90_%ED%99%94%EC%84%B1%ED%96%89%EA%B6%81" },
+    { "region": "수원", "name": "방화수류정", "desc": "보물로 지정된 조선시대 정자", "kind": "누각", "source": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%9B%90_%EB%B0%A9%ED%99%94%EC%88%98%EB%A5%98%EC%A0%95" },
+    { "region": "수원", "name": "팔달문", "desc": "수원화성의 남쪽 성문", "kind": "성문", "source": "https://ko.wikipedia.org/wiki/%ED%8C%94%EB%8B%AC%EB%AC%B8" },
+    { "region": "수원", "name": "광교호수공원", "desc": "두 호수를 정비해 만든 공원", "kind": "공원", "source": "https://ko.wikipedia.org/wiki/%EA%B4%91%EA%B5%90%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90" },
+    { "region": "수원", "name": "수원화성박물관", "desc": "팔달구에 자리한 화성 박물관", "kind": "박물관", "source": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%9B%90%ED%99%94%EC%84%B1%EB%B0%95%EB%AC%BC%EA%B4%80" }
   ]
 }
