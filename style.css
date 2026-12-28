@@ -1,18 +1,3 @@
-/* TDTD 꾸불체 (WISEFONT). 인터넷에 올리기 전에 사용 조건을 확인해야 한다 */
-@font-face {
-  font-family: "KkubulChe";
-  src: url("fonts/TDTDKkubulChe-Light.otf") format("opentype");
-  font-weight: 100 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "KkubulChe";
-  src: url("fonts/TDTDKkubulChe-Medium.otf") format("opentype");
-  font-weight: 500 900;
-  font-display: swap;
-}
-
 :root {
   /* 벤자민 무어 Webster Green HC-130 의 화면용 근삿값 */
   --main: #64806c;
@@ -27,14 +12,14 @@
 
 * { box-sizing: border-box; }
 
-/* 꾸불체는 같은 크기에서 작게 보여 전체 글자를 키운다 */
+/* 손글씨 글꼴은 같은 크기에서 작게 보여 전체 글자를 키운다 */
 html { font-size: 118%; }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "KkubulChe", "Pretendard","Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font-family: "Hi Melody","Pretendard","Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   line-height: 1.6;
   word-break: keep-all;
 }
