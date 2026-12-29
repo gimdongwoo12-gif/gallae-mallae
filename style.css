@@ -107,7 +107,8 @@ body {
 
 .region:focus-visible,
 .indoor:focus-visible,
-.source:focus-visible {
+.source:focus-visible,
+.credit a:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
@@ -134,6 +135,31 @@ body {
   background: var(--white);
   overflow: hidden;
 }
+
+/* 옆 카드에 맞춰 늘어날 때 남는 높이는 내용 칸이 가져간다 */
+.ticket:has(.photo) { grid-template-rows: auto 1fr; }
+
+.photo {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--tint);
+}
+
+.credit {
+  padding: 4px 10px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.credit a { color: inherit; }
 
 .kind {
   display: grid;
