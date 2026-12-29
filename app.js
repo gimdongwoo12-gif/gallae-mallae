@@ -2,36 +2,10 @@ const regionsEl = document.getElementById("regions");
 const statusEl = document.getElementById("status");
 const cardsEl = document.getElementById("cards");
 const indoorEl = document.getElementById("indoor");
-const nearbyEl = document.getElementById("nearby");
 
 let places = [];
 let selected = ""; // 고른 지역
 let indoorOnly = false; // 지역을 바꿔도 유지한다
-let nearby = [];
-
-// 하트는 이 브라우저에만 저장한다. 저장소를 못 쓰면 새로고침 전까지만 남는다
-const HEARTS_KEY = "gallae-hearts";
-const hearts = new Set(loadHearts());
-
-function loadHearts() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(HEARTS_KEY));
-    return Array.isArray(saved) ? saved : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveHearts() {
-  try {
-    localStorage.setItem(HEARTS_KEY, JSON.stringify([...hearts]));
-  } catch (error) {
-    console.warn(error);
-  }
-}
-
-const heartKey = (place) => `${place.region}/${place.name}`;
-
 // 데이터 값은 textContent 로만 넣는다 (파일에 태그가 섞여도 그대로 글자로 보이게)
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -80,73 +54,38 @@ function photo(place) {
   return figure;
 }
 
-function heartButton(place) {
-  const button = el("button", "heart");
-  button.type = "button";
-  button.setAttribute("aria-label", `${place.name} 가고 싶은 곳`);
-  const draw = () => {
-    const on = hearts.has(heartKey(place));
-    button.textContent = on ? "♥" : "♡";
-    button.setAttribute("aria-pressed", String(on));
-  };
-  button.addEventListener("click", () => {
-    const key = heartKey(place);
-    if (!hearts.delete(key)) hearts.add(key);
-    saveHearts();
-    draw();
-    showNearby();
-  });
-  draw();
-  return button;
-}
+const NEARBY_KINDS = ["맛집", "카페", "데이트"];
+const MAPS = [
+  ["네이버 지도", (query) => `https://map.naver.com/p/search/${encodeURIComponent(query)}`],
+  ["구글 지도", (query) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`],
+];
 
-// 오늘 날짜 (기기 시간 기준, YYYY-MM-DD)
-function today() {
-  const now = new Date();
-  const two = (n) => String(n).padStart(2, "0");
-  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
-}
+// 가게 목록을 직접 관리하지 않고, 장소 이름으로 지도를 검색해 최신 리뷰를 보게 한다
+function around(place) {
+  // 우도·소금강처럼 다른 곳에도 있을 수 있는 이름은 지역을 붙여 찾는다
+  const base = place.name.includes(place.region) ? place.name : `${place.region} ${place.name}`;
+  const box = el("details", "around");
+  const summary = el("summary", "", "주변 보기");
+  summary.setAttribute("aria-label", `${place.name} 주변 보기`);
+  box.append(summary);
 
-function nearbyItem(item) {
-  const row = el("li", "pick");
-  row.append(el("span", "pick-type", item.type), el("h3", "", item.name), el("p", "", item.desc));
-  if (item.until) {
-    const [, month, day] = item.until.split("-").map(Number);
-    row.append(el("p", "until", `${month}월 ${day}일까지`));
+  for (const kind of NEARBY_KINDS) {
+    const row = el("div", "around-row");
+    row.append(el("span", "around-kind", kind));
+    for (const [mapName, url] of MAPS) {
+      const link = externalLink("map-link", mapName, url(`${base} ${kind}`));
+      link.setAttribute("aria-label", `${place.name} 주변 ${kind} ${mapName}에서 보기 (새 창)`);
+      row.append(link);
+    }
+    box.append(row);
   }
-  if (isWebUrl(item.source)) {
-    const link = externalLink("source", "출처 보기", item.source);
-    link.setAttribute("aria-label", `${item.name} 출처 보기 (새 창)`);
-    row.append(link);
-  }
-  return row;
-}
-
-// 고른 지역에 하트한 장소가 있으면 같은 지역의 맛집·카페·특별한 곳을 보여 준다
-function showNearby() {
-  const liked = places.filter((place) => place.region === selected && hearts.has(heartKey(place)));
-  const items = nearby.filter(
-    (item) => item.region === selected && (!item.until || item.until >= today())
-  );
-  nearbyEl.hidden = !liked.length || !items.length;
-  if (nearbyEl.hidden) {
-    nearbyEl.replaceChildren();
-    return;
-  }
-  const names = liked.length > 1 ? `${liked[0].name} 외 ${liked.length - 1}곳` : liked[0].name;
-  const title = el("h2", "status", `♥ ${names}에 간다면, ${selected}의 이런 곳도`);
-  title.id = "nearby-title";
-  const list = el("ul", "cards");
-  list.append(...items.map(nearbyItem));
-  nearbyEl.replaceChildren(title, el("p", "note", "영업 여부와 시간은 방문 전에 확인해 주세요."), list);
+  return box;
 }
 
 function card(place) {
   const item = el("li", "ticket");
   const info = el("div", "info");
-  const head = el("div", "head");
-  head.append(el("h3", "", place.name), heartButton(place));
-  info.append(head, el("p", "", place.desc));
+  info.append(el("h3", "", place.name), el("p", "", place.desc));
 
   if (isWebUrl(place.source)) {
     const link = externalLink("source", "출처 보기", place.source);
@@ -158,7 +97,7 @@ function card(place) {
   if (isImageSrc(place.image) && (!isWebUrl(place.image) || place.photo?.license)) {
     item.append(photo(place));
   }
-  item.append(el("span", "kind", place.kind), info);
+  item.append(el("span", "kind", place.kind), info, around(place));
   return item;
 }
 
@@ -182,7 +121,6 @@ function show(region) {
   indoorEl.setAttribute("aria-pressed", String(indoorOnly));
   statusEl.textContent = statusText(region, all.length, found.length);
   cardsEl.replaceChildren(...found.map(card));
-  showNearby();
 }
 
 indoorEl.addEventListener("click", () => {
@@ -190,25 +128,12 @@ indoorEl.addEventListener("click", () => {
   show(selected);
 });
 
-// 추천 목록을 못 읽어도 장소 목록은 그대로 보여 준다
-async function loadNearby() {
-  try {
-    const response = await fetch("data/nearby.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return (await response.json()).items;
-  } catch (error) {
-    console.warn(error);
-    return [];
-  }
-}
-
 async function start() {
   try {
     const response = await fetch("data/places.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     places = data.places;
-    nearby = await loadNearby();
 
     for (const region of data.regions) {
       const count = places.filter((place) => place.region === region).length;

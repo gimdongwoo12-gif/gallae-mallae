@@ -108,7 +108,8 @@ body {
 .region:focus-visible,
 .indoor:focus-visible,
 .source:focus-visible,
-.heart:focus-visible,
+.around summary:focus-visible,
+.map-link:focus-visible,
 .credit a:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
@@ -181,53 +182,6 @@ body {
   line-height: 1.4;
 }
 
-.head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.heart {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  margin: -8px -10px 0 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--main-deep);
-  font-family: system-ui, sans-serif;
-  font-size: 1.4rem;
-  cursor: pointer;
-}
-
-.heart[aria-pressed="true"] { color: #c0392b; }
-
-.nearby { padding-bottom: 64px; }
-
-.nearby .status { margin-top: 0; }
-
-.nearby .cards { padding-bottom: 0; }
-
-.note {
-  margin: -8px 0 16px;
-  color: var(--muted);
-}
-
-.pick {
-  padding: 16px 18px;
-  border: 2px dashed var(--main);
-  border-radius: 14px;
-  background: var(--white);
-}
-
-.pick h3 { margin: 4px 0 0; font-size: 1.2rem; }
-
-.pick p { margin: 4px 0 0; color: var(--muted); }
-
-.pick-type { color: var(--main-deep); font-weight: 700; }
-
 .info p {
   margin: 4px 0 0;
   color: var(--muted);
@@ -241,3 +195,41 @@ body {
   color: var(--main-deep);
   font-size: 0.85rem;
 }
+
+/* 주변 보기: 카드 아래 전체 폭, 눌리는 높이는 44px 이상 */
+.around {
+  grid-column: 1 / -1;
+  border-top: 2px dashed var(--main);
+}
+
+.around summary {
+  min-height: 44px;
+  padding: 8px 18px;
+  color: var(--main-deep);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.around-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px 10px;
+}
+
+.around-kind { width: 3.5em; font-weight: 700; }
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--main);
+  border-radius: 999px;
+  color: var(--main-deep);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.map-link:hover { background: var(--tint); }
