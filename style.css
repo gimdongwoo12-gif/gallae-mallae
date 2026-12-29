@@ -81,7 +81,32 @@ body {
   color: var(--white);
 }
 
+.indoor {
+  min-height: 44px;
+  margin-bottom: 16px;
+  padding: 6px 18px;
+  border: 2px solid var(--main);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--main-deep);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.indoor[hidden] { display: none; }
+
+.indoor[aria-pressed="true"] {
+  background: var(--main-deep);
+  border-color: var(--main-deep);
+  color: var(--white);
+}
+
+/* 색 말고도 켜진 상태를 알 수 있게 표시한다 */
+.indoor[aria-pressed="true"]::before { content: "✓ "; }
+
 .region:focus-visible,
+.indoor:focus-visible,
 .source:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;

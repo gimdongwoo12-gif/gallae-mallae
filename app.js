@@ -1,8 +1,11 @@
 const regionsEl = document.getElementById("regions");
 const statusEl = document.getElementById("status");
 const cardsEl = document.getElementById("cards");
+const indoorEl = document.getElementById("indoor");
 
 let places = [];
+let selected = ""; // 고른 지역
+let indoorOnly = false; // 지역을 바꿔도 유지한다
 
 // 데이터 값은 textContent 로만 넣는다 (파일에 태그가 섞여도 그대로 글자로 보이게)
 function el(tag, className, text) {
@@ -30,16 +33,32 @@ function card(place) {
   return item;
 }
 
+function statusText(region, total, shown) {
+  if (!total) return `${region} 장소는 아직 준비 중이에요. 다른 지역을 골라 보세요.`;
+  if (!shown) return `${region}에는 실내 장소가 아직 없어요. 버튼을 다시 누르면 전체가 보여요.`;
+  return indoorOnly
+    ? `${region}에서 갈 만한 실내 장소 ${shown}곳`
+    : `${region}에서 갈 만한 곳 ${shown}곳`;
+}
+
 function show(region) {
+  selected = region;
   for (const button of regionsEl.children) {
     button.setAttribute("aria-pressed", String(button.dataset.region === region));
   }
-  const found = places.filter((place) => place.region === region);
-  statusEl.textContent = found.length
-    ? `${region}에서 갈 만한 곳 ${found.length}곳`
-    : `${region} 장소는 아직 준비 중이에요. 다른 지역을 골라 보세요.`;
+  const all = places.filter((place) => place.region === region);
+  // indoor 값이 없는 장소는 실내로 치지 않는다
+  const found = indoorOnly ? all.filter((place) => place.indoor === true) : all;
+  indoorEl.hidden = all.length === 0;
+  indoorEl.setAttribute("aria-pressed", String(indoorOnly));
+  statusEl.textContent = statusText(region, all.length, found.length);
   cardsEl.replaceChildren(...found.map(card));
 }
+
+indoorEl.addEventListener("click", () => {
+  indoorOnly = !indoorOnly;
+  show(selected);
+});
 
 async function start() {
   try {
