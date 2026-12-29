@@ -47,6 +47,10 @@
     { "region": "제주", "name": "협재해수욕장", "desc": "한림읍 협재리의 해수욕장", "kind": "바다", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%ED%98%91%EC%9E%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5" },
     { "region": "제주", "name": "국립제주박물관", "desc": "제주시에 있는 국립 박물관", "kind": "박물관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EB%A6%BD%EC%A0%9C%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80" },
     { "region": "제주", "name": "제주 민속자연사박물관", "desc": "제주의 민속과 자연사를 담은 박물관", "kind": "박물관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%EB%AF%BC%EC%86%8D%EC%9E%90%EC%97%B0%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80" },
-    { "region": "제주", "name": "제주도립미술관", "desc": "제주도가 세운 도립 미술관", "kind": "미술관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%EB%A6%BD%EB%AF%B8%EC%88%A0%EA%B4%80" }
+    { "region": "제주", "name": "제주도립미술관", "desc": "제주도가 세운 도립 미술관", "kind": "미술관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%EB%A6%BD%EB%AF%B8%EC%88%A0%EA%B4%80" },
+    { "region": "제주", "name": "천지연폭포", "desc": "서귀포 시내 가까이에 있는 폭포", "kind": "폭포", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EC%B2%9C%EC%A7%80%EC%97%B0%ED%8F%AD%ED%8F%AC" },
+    { "region": "제주", "name": "정방폭포", "desc": "명승으로 지정된 서귀포의 폭포", "kind": "폭포", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%B0%A9%ED%8F%AD%ED%8F%AC" },
+    { "region": "제주", "name": "우도", "desc": "제주 동쪽 끝에 자리한 섬", "kind": "섬", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EC%9A%B0%EB%8F%84" },
+    { "region": "제주", "name": "섭지코지", "desc": "성산읍 고성리의 해안 지형", "kind": "해안", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EC%84%AD%EC%A7%80%EC%BD%94%EC%A7%80" }
   ]
 }
