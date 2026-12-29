@@ -31,12 +31,22 @@
     { "region": "강릉", "name": "안목해변", "desc": "커피거리와 함께 즐기는 해변", "kind": "바다", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EC%95%88%EB%AA%A9%ED%95%B4%EB%B3%80" },
     { "region": "강릉", "name": "선교장", "desc": "99칸 규모의 옛 사대부 가옥", "kind": "고택", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EC%84%A0%EA%B5%90%EC%9E%A5" },
     { "region": "강릉", "name": "소금강", "desc": "작은 금강산이라 불리는 계곡", "kind": "계곡", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EC%86%8C%EA%B8%88%EA%B0%95" },
+    { "region": "강릉", "name": "오죽헌시립박물관", "desc": "영동 지방의 유물을 전시하는 박물관", "kind": "박물관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EC%98%A4%EC%A3%BD%ED%97%8C%EC%8B%9C%EB%A6%BD%EB%B0%95%EB%AC%BC%EA%B4%80" },
+    { "region": "강릉", "name": "강릉시립미술관", "desc": "강릉시의 시립 미술관", "kind": "미술관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EA%B0%95%EB%A6%89%EC%8B%9C%EB%A6%BD%EB%AF%B8%EC%88%A0%EA%B4%80" },
+    { "region": "강릉", "name": "강릉아트센터", "desc": "공연장과 전시관을 갖춘 예술 시설", "kind": "공연장", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EA%B0%95%EB%A6%89%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0" },
 
     { "region": "수원", "name": "수원화성", "desc": "유네스코 세계문화유산 성곽", "kind": "성곽", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%9B%90_%ED%99%94%EC%84%B1" },
     { "region": "수원", "name": "화성행궁", "desc": "정조가 행차 때 머물던 행궁", "kind": "행궁", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%9B%90_%ED%99%94%EC%84%B1%ED%96%89%EA%B6%81" },
     { "region": "수원", "name": "방화수류정", "desc": "보물로 지정된 조선시대 정자", "kind": "누각", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%9B%90_%EB%B0%A9%ED%99%94%EC%88%98%EB%A5%98%EC%A0%95" },
     { "region": "수원", "name": "팔달문", "desc": "수원화성의 남쪽 성문", "kind": "성문", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%ED%8C%94%EB%8B%AC%EB%AC%B8" },
     { "region": "수원", "name": "광교호수공원", "desc": "두 호수를 정비해 만든 공원", "kind": "공원", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EA%B4%91%EA%B5%90%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90" },
-    { "region": "수원", "name": "수원화성박물관", "desc": "팔달구에 자리한 화성 박물관", "kind": "박물관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%9B%90%ED%99%94%EC%84%B1%EB%B0%95%EB%AC%BC%EA%B4%80" }
+    { "region": "수원", "name": "수원화성박물관", "desc": "팔달구에 자리한 화성 박물관", "kind": "박물관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%9B%90%ED%99%94%EC%84%B1%EB%B0%95%EB%AC%BC%EA%B4%80" },
+
+    { "region": "제주", "name": "성산일출봉", "desc": "분화구와 해돋이로 이름난 봉우리", "kind": "명승지", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EC%84%B1%EC%82%B0%EC%9D%BC%EC%B6%9C%EB%B4%89" },
+    { "region": "제주", "name": "한라산", "desc": "제주 한가운데 솟은 화산", "kind": "산", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%EB%9D%BC%EC%82%B0" },
+    { "region": "제주", "name": "협재해수욕장", "desc": "한림읍 협재리의 해수욕장", "kind": "바다", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%ED%98%91%EC%9E%AC%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5" },
+    { "region": "제주", "name": "국립제주박물관", "desc": "제주시에 있는 국립 박물관", "kind": "박물관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EB%A6%BD%EC%A0%9C%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80" },
+    { "region": "제주", "name": "제주 민속자연사박물관", "desc": "제주의 민속과 자연사를 담은 박물관", "kind": "박물관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%EB%AF%BC%EC%86%8D%EC%9E%90%EC%97%B0%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80" },
+    { "region": "제주", "name": "제주도립미술관", "desc": "제주도가 세운 도립 미술관", "kind": "미술관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%EB%A6%BD%EB%AF%B8%EC%88%A0%EA%B4%80" }
   ]
 }
