@@ -15,20 +15,50 @@ function el(tag, className, text) {
   return node;
 }
 
+const isWebUrl = (url) => /^https?:\/\//.test(url || "");
+
+function externalLink(className, text, url) {
+  const link = el(isWebUrl(url) ? "a" : "span", className, text);
+  if (isWebUrl(url)) {
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+  return link;
+}
+
+// 사진은 저작자·라이선스 표시와 항상 함께 보여 준다
+function photo(place) {
+  const figure = el("figure", "photo");
+  const image = el("img");
+  image.alt = `${place.name} 사진`;
+  image.loading = "lazy";
+  image.src = place.photo.url;
+  image.addEventListener("error", () => figure.remove());
+
+  const credit = el("figcaption", "credit");
+  credit.append(
+    "사진: ",
+    externalLink("", place.photo.author || "위키미디어 공용", place.photo.page),
+    " · ",
+    externalLink("", place.photo.license, place.photo.licenseUrl)
+  );
+  figure.append(image, credit);
+  return figure;
+}
+
 function card(place) {
   const item = el("li", "ticket");
   const info = el("div", "info");
   info.append(el("h3", "", place.name), el("p", "", place.desc));
 
-  if (/^https?:\/\//.test(place.source || "")) {
-    const link = el("a", "source", "출처 보기");
-    link.href = place.source;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
+  if (isWebUrl(place.source)) {
+    const link = externalLink("source", "출처 보기", place.source);
     link.setAttribute("aria-label", `${place.name} 출처 보기 (새 창)`);
     info.append(link);
   }
 
+  if (isWebUrl(place.photo?.url) && place.photo.license) item.append(photo(place));
   item.append(el("span", "kind", place.kind), info);
   return item;
 }
