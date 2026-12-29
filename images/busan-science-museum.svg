@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="과학관 분위기의 임시 그림">
+  <rect width="320" height="180" fill="#1f2d4a"/>
+  <g fill="#fff"><circle cx="40" cy="30" r="2"/><circle cx="90" cy="55" r="1.5"/><circle cx="270" cy="35" r="2"/><circle cx="230" cy="18" r="1.5"/><circle cx="300" cy="80" r="1.5"/></g>
+  <circle cx="250" cy="55" r="18" fill="#f2c14e"/>
+  <ellipse cx="250" cy="55" rx="34" ry="8" fill="none" stroke="#f7e3a1" stroke-width="3"/>
+  <path d="M70 140 a60 60 0 0 1 120 0 z" fill="#9fc4d8"/>
+  <path d="M130 80 v60 M95 92 q35 24 70 0" fill="none" stroke="#1f2d4a" stroke-width="3"/>
+  <rect x="50" y="140" width="190" height="20" fill="#e7ede8"/>
+  <rect y="160" width="320" height="20" fill="#64806c"/>
+</svg>
