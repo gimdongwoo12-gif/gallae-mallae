@@ -179,6 +179,7 @@ function show(region) {
   // indoor 값이 없는 장소는 실내로 치지 않는다
   const found = indoorOnly ? all.filter((place) => place.indoor === true) : all;
   indoorEl.hidden = all.length === 0;
+  indoorEl.textContent = `실내만 보기 (${all.filter((place) => place.indoor === true).length}곳)`;
   indoorEl.setAttribute("aria-pressed", String(indoorOnly));
   statusEl.textContent = statusText(region, all.length, found.length);
   cardsEl.replaceChildren(...found.map(card));
