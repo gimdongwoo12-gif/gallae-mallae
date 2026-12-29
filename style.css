@@ -108,6 +108,7 @@ body {
 .region:focus-visible,
 .indoor:focus-visible,
 .source:focus-visible,
+.heart:focus-visible,
 .credit a:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
@@ -179,6 +180,53 @@ body {
   font-size: 1.2rem;
   line-height: 1.4;
 }
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.heart {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -8px -10px 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--main-deep);
+  font-family: system-ui, sans-serif;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.heart[aria-pressed="true"] { color: #c0392b; }
+
+.nearby { padding-bottom: 64px; }
+
+.nearby .status { margin-top: 0; }
+
+.nearby .cards { padding-bottom: 0; }
+
+.note {
+  margin: -8px 0 16px;
+  color: var(--muted);
+}
+
+.pick {
+  padding: 16px 18px;
+  border: 2px dashed var(--main);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.pick h3 { margin: 4px 0 0; font-size: 1.2rem; }
+
+.pick p { margin: 4px 0 0; color: var(--muted); }
+
+.pick-type { color: var(--main-deep); font-weight: 700; }
 
 .info p {
   margin: 4px 0 0;
