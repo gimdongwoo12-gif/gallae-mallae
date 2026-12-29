@@ -41,6 +41,7 @@ def check_url(url):
             reason = str(getattr(error, "reason", error))
             wait = 10 * attempt
         if attempt < TRIES:
+            print(f"다시 시도 {attempt}/{TRIES - 1}: {reason}, {wait}초 뒤: {url}", flush=True)
             time.sleep(wait)
     return f"{TRIES}번 시도했지만 확인하지 못했습니다 ({reason}). 일시적일 수 있으니 다시 실행해 보세요"
 

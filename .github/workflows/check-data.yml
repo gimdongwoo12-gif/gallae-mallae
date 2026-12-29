@@ -11,6 +11,11 @@ jobs:
     name: 장소 데이터
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      # checkout 의 git init 이 내는 기본 브랜치 안내문을 없앤다
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: init.defaultBranch
+      GIT_CONFIG_VALUE_0: main
     steps:
       - uses: actions/checkout@v7
       - run: python3 scripts/check_places.py
