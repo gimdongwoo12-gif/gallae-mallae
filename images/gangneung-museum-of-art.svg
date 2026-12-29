@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="미술관 분위기의 임시 그림">
+  <rect width="320" height="180" fill="#e7ede8"/>
+  <rect y="145" width="320" height="35" fill="#b8956a"/>
+  <g stroke="#3d5243" stroke-width="5">
+    <rect x="30" y="40" width="80" height="62" fill="#9fc4d8"/>
+    <rect x="135" y="28" width="60" height="86" fill="#f6f7f4"/>
+    <rect x="220" y="46" width="70" height="52" fill="#f2c14e"/>
+  </g>
+  <path d="M33 99 l24 -28 18 18 14 -14 18 24 z" fill="#64806c"/>
+  <circle cx="165" cy="62" r="17" fill="#c0392b"/>
+  <path d="M147 100 h36" stroke="#1f2a22" stroke-width="6"/>
+  <path d="M232 84 q22 -34 46 0" fill="none" stroke="#3d5243" stroke-width="5"/>
+  <rect x="110" y="138" width="100" height="10" fill="#3d5243"/>
+  <path d="M122 148 v14 M198 148 v14" stroke="#3d5243" stroke-width="6"/>
+</svg>

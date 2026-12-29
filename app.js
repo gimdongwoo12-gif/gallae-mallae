@@ -52,22 +52,30 @@ function externalLink(className, text, url) {
   return link;
 }
 
-// 사진은 저작자·라이선스 표시와 항상 함께 보여 준다
+// image 는 웹 주소이거나 images 폴더의 임시 그림이다
+const isImageSrc = (src) => isWebUrl(src) || /^images\/[\w-]+\.svg$/.test(src || "");
+
+// 웹 사진은 저작자·라이선스(photo)와 함께, 직접 그린 그림은 임시 그림이라고 밝혀 보여 준다
 function photo(place) {
+  const drawing = !isWebUrl(place.image);
   const figure = el("figure", "photo");
   const image = el("img");
-  image.alt = `${place.name} 사진`;
+  image.alt = drawing ? `${place.name} 임시 그림` : `${place.name} 사진`;
   image.loading = "lazy";
-  image.src = place.photo.url;
+  image.src = place.image;
   image.addEventListener("error", () => figure.remove());
 
   const credit = el("figcaption", "credit");
-  credit.append(
-    "사진: ",
-    externalLink("", place.photo.author || "위키미디어 공용", place.photo.page),
-    " · ",
-    externalLink("", place.photo.license, place.photo.licenseUrl)
-  );
+  if (drawing) {
+    credit.textContent = "임시 그림 (실제 모습이 아니에요)";
+  } else {
+    credit.append(
+      "사진: ",
+      externalLink("", place.photo.author || "위키미디어 공용", place.photo.page),
+      " · ",
+      externalLink("", place.photo.license, place.photo.licenseUrl)
+    );
+  }
   figure.append(image, credit);
   return figure;
 }
@@ -146,7 +154,10 @@ function card(place) {
     info.append(link);
   }
 
-  if (isWebUrl(place.photo?.url) && place.photo.license) item.append(photo(place));
+  // 웹 사진은 라이선스 정보가 있을 때만 보여 준다
+  if (isImageSrc(place.image) && (!isWebUrl(place.image) || place.photo?.license)) {
+    item.append(photo(place));
+  }
   item.append(el("span", "kind", place.kind), info);
   return item;
 }
