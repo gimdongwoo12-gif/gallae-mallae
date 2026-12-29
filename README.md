@@ -54,6 +54,14 @@ python -m http.server 8770 --bind 127.0.0.1
 "image": "https://...", "photo": { "author": "저작자", "license": "CC BY-SA 4.0", "licenseUrl": "https://...", "page": "https://..." }
 ```
 
+## 데이터 검사
+
+PR 을 올리면 GitHub Actions 가 `data/places.json` 의 `region`·`name`·`desc`·`indoor`·`image` 를 검사합니다. 이미지 주소는 실제로 열어 봅니다. 직접 돌리려면:
+
+```powershell
+python scripts/check_places.py
+```
+
 ## 글꼴
 
 화면 글꼴은 Google Fonts의 [Hi Melody](https://fonts.google.com/specimen/Hi+Melody)(SIL Open Font License)를 불러와 씁니다. 인터넷 연결이 없으면 기기의 기본 글꼴로 보입니다.
