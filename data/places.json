@@ -20,6 +20,10 @@
     { "region": "부산", "name": "태종대", "desc": "숲과 해식 절벽이 어우러진 명승지", "kind": "명승지", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%ED%83%9C%EC%A2%85%EB%8C%80" },
     { "region": "부산", "name": "해동용궁사", "desc": "기장 바닷가에 자리한 절", "kind": "사찰", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%ED%95%B4%EB%8F%99%EC%9A%A9%EA%B6%81%EC%82%AC" },
     { "region": "부산", "name": "자갈치시장", "desc": "남항 옆에 펼쳐진 대표 어시장", "kind": "시장", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EC%9E%90%EA%B0%88%EC%B9%98%EC%8B%9C%EC%9E%A5" },
+    { "region": "부산", "name": "국립해양박물관", "desc": "영도에 있는 국립 해양 박물관", "kind": "박물관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EB%A6%BD%ED%95%B4%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80" },
+    { "region": "부산", "name": "부산박물관", "desc": "고고·역사 자료를 전시하는 시립 박물관", "kind": "박물관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%EB%A6%BD%EB%B0%95%EB%AC%BC%EA%B4%80" },
+    { "region": "부산", "name": "영화의전당", "desc": "부산국제영화제의 전용 상영관", "kind": "영화관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EC%98%81%ED%99%94%EC%9D%98%EC%A0%84%EB%8B%B9" },
+    { "region": "부산", "name": "국립부산과학관", "desc": "기장에 있는 국립 과학관", "kind": "과학관", "indoor": true, "source": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EB%A6%BD%EB%B6%80%EC%82%B0%EA%B3%BC%ED%95%99%EA%B4%80" },
 
     { "region": "강릉", "name": "경포대", "desc": "관동팔경으로 꼽히는 언덕 위 누각", "kind": "누각", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EA%B2%BD%ED%8F%AC%EB%8C%80" },
     { "region": "강릉", "name": "오죽헌", "desc": "신사임당과 율곡 이이의 생가", "kind": "고택", "indoor": false, "source": "https://ko.wikipedia.org/wiki/%EC%98%A4%EC%A3%BD%ED%97%8C" },
