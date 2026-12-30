@@ -56,7 +56,7 @@ python -m http.server 8770 --bind 127.0.0.1
 
 ## 데이터 검사
 
-PR 을 올리면 GitHub Actions 가 `data/places.json` 의 `region`·`name`·`desc`·`indoor`·`image` 를 검사합니다. 이미지 주소는 실제로 열어 봅니다. 직접 돌리려면:
+PR 을 올리면 GitHub Actions 가 `data/places.json` 의 `region`·`name`·`desc`·`indoor`·`image` 를 검사합니다. 이미지 주소는 실제로 열어 보고, 서로 다른 장소가 같은 `image` 를 쓰면 실패합니다. 직접 돌리려면:
 
 ```powershell
 python scripts/check_places.py
