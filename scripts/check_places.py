@@ -62,6 +62,7 @@ def check_file(path):
 
 def check(places):
     problems = []
+    used = {}  # image 주소 -> 처음 쓴 장소
     for number, place in enumerate(places, 1):
         label = place.get("name") or f"{number}번째 장소"
         for key in ("region", "name", "desc"):
@@ -75,6 +76,10 @@ def check(places):
         if not isinstance(image, str) or not image:
             problems.append(f"{label}: image 가 없습니다")
             continue
+        if image in used:
+            problems.append(f"{label}: image 주소가 {used[image]} 과(와) 같습니다: {image}")
+            continue
+        used[image] = label
         if image.startswith(("https://", "http://")):
             reason = check_url(image)
             time.sleep(PAUSE)
