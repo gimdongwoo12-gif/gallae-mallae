@@ -54,16 +54,19 @@ function photo(place) {
   return figure;
 }
 
-const NEARBY_KINDS = ["맛집", "카페", "데이트"];
+const NEARBY_KINDS = ["맛집", "카페", "데이트", "놀거리"];
 const MAPS = [
   ["네이버 지도", (query) => `https://map.naver.com/p/search/${encodeURIComponent(query)}`],
   ["구글 지도", (query) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`],
 ];
 
+// 우도·소금강처럼 다른 곳에도 있을 수 있는 이름은 지역을 붙여 찾는다
+const mapQuery = (place) =>
+  place.name.includes(place.region) ? place.name : `${place.region} ${place.name}`;
+
 // 가게 목록을 직접 관리하지 않고, 장소 이름으로 지도를 검색해 최신 리뷰를 보게 한다
 function around(place) {
-  // 우도·소금강처럼 다른 곳에도 있을 수 있는 이름은 지역을 붙여 찾는다
-  const base = place.name.includes(place.region) ? place.name : `${place.region} ${place.name}`;
+  const base = mapQuery(place);
   const box = el("details", "around");
   const summary = el("summary", "", "주변 보기");
   summary.setAttribute("aria-label", `${place.name} 주변 보기`);
@@ -92,6 +95,12 @@ function card(place) {
     link.setAttribute("aria-label", `${place.name} 출처 보기 (새 창)`);
     info.append(link);
   }
+
+  // 장소 자체를 네이버 지도에서 열면 거기서 바로 길찾기를 할 수 있다
+  const [mapName, mapUrl] = MAPS[0];
+  const visit = externalLink("source", `${mapName}에서 위치 보기`, mapUrl(mapQuery(place)));
+  visit.setAttribute("aria-label", `${place.name} ${mapName}에서 위치 보기 (새 창)`);
+  info.append(visit);
 
   // 웹 사진은 라이선스 정보가 있을 때만 보여 준다
   if (isImageSrc(place.image) && (!isWebUrl(place.image) || place.photo?.license)) {
